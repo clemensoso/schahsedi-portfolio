@@ -7,10 +7,10 @@
   "portrait": {
     "still": "/assets/portrait-still.jpg",
     "animation": "/assets/portrait.gif",
-    "alt": "Clemens zieht sich die Kapuze vom Kopf"
+    "alt": "Clemens Schah Sedi"
   },
-  "quote": "Ich glaube an Kommunikation, die hängen bleibt. Die einen kurz innehalten lässt, zum Nachdenken bringt oder zum Lächeln.",
-  "text": "Das Studio ist mein Spielplatz und deine Startrampe. Zusammen bauen wir Marken, die sich richtig anfühlen, gut aussehen und einen Eindruck hinterlassen, über den man redet.",
+  "quote": "Ich glaube an Kommunikation, die hängen bleibt. Die einen kurz innehalten lässt und zum Nachdenken bringt. Oder zum Schmunzeln. ",
+  "text": "Das Studio ist mein Spielplatz und deine Startrampe. Zusammen bauen wir Marken, die sich richtig anfühlen, gut aussehen und einen Eindruck hinterlassen, über den gesprochen wird.",
   "cv": [
     {
       "period": "2018 – heute",
@@ -28,9 +28,9 @@
   "cvMore": "+3",
   "cvLink": "Vollständiger CV",
   "statNumber": "40+",
-  "statText": "abgeschlossene Designprojekte in 12 Branchen und 3 Ländern",
+  "statText": "erfolgreich abgeschlossene Designprojekte in 12 Branchen und 3 Ländern",
   "skillsTitle": "Was ich mitbringe",
-  "skillsText": "Alles, was deine Marke von langweilig zu unvergesslich bringt. Und wenn du etwas ganz Spezielles brauchst, kenne ich jemanden, der jemanden kennt.",
+  "skillsText": "Alles, was deine Marke von langweilig zu unvergesslich macht. Und wenn du mal was ganz Spezielles brauchst, kenne ich jemanden, der jemanden kennt. ",
   "skillsButton": "Lass uns reden",
   "clientsTitle": "Ein paar der Unternehmen, mit denen ich zusammenarbeiten durfte:",
   "clients": [
