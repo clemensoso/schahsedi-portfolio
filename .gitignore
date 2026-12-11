@@ -4,3 +4,7 @@ node_modules/
 dist/
 .astro/
 .claude/
+
+# Private Notizen (nicht ins öffentliche Repo)
+GO-LIVE.md
+*.mov
