@@ -9,6 +9,7 @@
   "helpOptions": [
     "Branding",
     "Website",
+    "Digital Projekt",
     "Packaging",
     "360° Kampagne",
     "Erstmal Mittagessen"
@@ -19,10 +20,10 @@
     "In den nächsten Wochen",
     "Irgendwann dieses Jahr"
   ],
-  "mailSentence": "Spätestens nach zwei Werktagen antworte ich dir an {email}.",
-  "mailPlaceholder": "deine@adresse.de",
+  "mailSentence": "Gib mal deine {email}, dann melde ich mich ASAP.",
+  "mailPlaceholder": "mail@adresse.de",
   "moreQuestion": "Und sonst so?",
-  "morePlaceholder": "Alles, was sonst nicht reinpasst",
+  "morePlaceholder": "Liegt dir noch was auf dem Herzen? Her damit.",
   "button": "Ja, ich bin bereit",
   "privacyNote": "Deine Angaben nutze ich nur, um dir zu antworten. Mehr dazu in der Datenschutzerklärung."
 }
