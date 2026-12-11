@@ -1,9 +1,9 @@
 {
   "titleLines": [
-    "Wer hat das alles gemacht?",
+    "Von wem kommt das alles?",
     "Gut, dass du fragst."
   ],
-  "intro": "Ich, Clemens. Kommunikationsdesigner, Dozent und Gründer von Studio Schah Sedi.",
+  "intro": "Das war ich, Clemens. Kommunikationsdesigner, Dozent und Gründer von Studio Schah Sedi.",
   "portrait": {
     "still": "/assets/portrait-still.jpg",
     "animation": "/assets/portrait.gif",
