@@ -12,6 +12,9 @@
 .hero h1 .line:nth-child(2) > span { animation-delay: calc(var(--stagger) * 2); }
 .hero h1 .line:nth-child(3) > span { animation-delay: calc(var(--stagger) * 4); }
 .hero-actions { animation: fade-up var(--dur-slow) var(--ease-out) 500ms both; display: grid; justify-items: center; gap: var(--space-2); }
+/* Hero ist immer dunkel: Button mit festen Farben. Über --bg/--fg würde er beim Laden den Tonwechsel der Seite
+   (hell → dunkel) mitmachen, dabei waren Fläche und Schrift kurz gleich hell und der Text unsichtbar. */
+.hero .btn { --btn-bg: #FFFFFF; --btn-fg: var(--brand-ink); }
 
 .hero-inner { pointer-events: none; }
 .hero-inner > * { pointer-events: auto; }

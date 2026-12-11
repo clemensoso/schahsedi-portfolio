@@ -1,0 +1,13 @@
+/* ---------- Rechtliche Seiten (Impressum, Datenschutz): ruhiger Lesetext in einer Spalte ---------- */
+.legal { max-width: 760px; margin-inline: auto; padding-top: clamp(24px, 4vw, 48px); }
+.legal h1 { font-size: var(--fs-h1); margin-bottom: clamp(28px, 4vw, 48px); }
+.legal h2 { font-size: var(--fs-h3); font-weight: 600; line-height: var(--lh-tight); margin: clamp(32px, 4vw, 44px) 0 var(--space-3); }
+.legal h3 { font-size: var(--fs-body); font-weight: 600; margin: var(--space-5) 0 var(--space-2); }
+.legal p, .legal li { color: #3F3D39; line-height: var(--lh-body); max-width: 62ch; }
+.legal p + p { margin-top: var(--space-3); }
+.legal ul { margin: var(--space-3) 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.legal address { font-style: normal; line-height: var(--lh-body); }
+.legal a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (hover: hover) { .legal a:hover { text-decoration-color: var(--brand-yellow); text-decoration-thickness: 2px; } }
+.legal .legal-card { padding: clamp(20px, 2.4vw, 28px); border-radius: 20px; background: #F6F5F2; }
+.legal .legal-note { margin-top: clamp(40px, 5vw, 64px); color: var(--muted); font-size: var(--fs-small); }

@@ -2,6 +2,7 @@
 import site from '../data/site.json';
 
 const units = Array.from({ length: 6 });
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <footer class="is-far" data-nav="Contact" data-tone="dark">
   <div class="foot-band" role="img" aria-label={site.footerBand}>
@@ -12,8 +13,8 @@ const units = Array.from({ length: 6 });
   <div class="foot">
     <span>© {site.copyright} <span id="foot-year">2026</span></span>
     <div class="foot-links">
-      <a class="link" href="#start">{site.imprintLabel}</a>
-      <a class="link" href="#start">{site.privacyLabel}</a>
+      <a class="link" href={`${base}impressum/`}>{site.imprintLabel}</a>
+      <a class="link" href={`${base}datenschutz/`}>{site.privacyLabel}</a>
     </div>
   </div>
 </footer>

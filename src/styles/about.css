@@ -50,6 +50,11 @@
   .t-stat { grid-column: 4 / 7; }
   .t-skills { grid-column: 1 / -1; grid-template-columns: minmax(210px, 3fr) minmax(0, 9fr); }
 }
+/* Tablet: die Zahl kräftiger, und Zitat und Text in der hohen Kachel neben dem Porträt zusammenhalten statt auseinanderziehen */
+@media (min-width: 760px) and (max-width: 1079px) {
+  .t-stat .num { font-size: clamp(3.2rem, 7vw, 4.4rem); line-height: 1.15; }
+  .t-text { align-content: center; gap: var(--space-5); }
+}
 @media (min-width: 1080px) {
   .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .t-portrait { grid-column: 1 / 5; grid-row: 1 / 3; }

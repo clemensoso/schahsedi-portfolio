@@ -1,0 +1,46 @@
+---
+// Impressum (§ 5 DDG). Inhalte von der alten Seite schahsedi.com übernommen und auf die aktuelle Rechtslage gebracht
+// (TMG → DDG, RStV → MStV). Anschrift und Kontakt kommen aus src/data/legal.json.
+import Page from '../layouts/Page.astro';
+import legal from '../data/legal.json';
+import '../styles/legal.css';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Page title="Impressum · Schah Sedi" description="Impressum von Studio Schah Sedi.">
+  <article class="wrap legal">
+    <h1 class="display">Impressum</h1>
+
+    <div class="legal-card">
+      <h2 style="margin-top:0">Angaben gemäß § 5 DDG</h2>
+      <address>
+        {legal.name}<br />
+        {legal.business}<br />
+        {legal.street}<br />
+        {legal.city}<br />
+        {legal.country}
+      </address>
+      <h3>Kontakt</h3>
+      <p>E-Mail: <a href={`mailto:${legal.email}`}>{legal.email}</a></p>
+      {legal.vatId && <><h3>Umsatzsteuer-ID</h3><p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: {legal.vatId}</p></>}
+      <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+      <p>{legal.name}, Anschrift wie oben</p>
+    </div>
+
+    <h2>Haftung für Inhalte</h2>
+    <p>Die Inhalte meiner Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+    <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Sobald mir entsprechende Rechtsverletzungen bekannt werden, entferne ich diese Inhalte umgehend.</p>
+
+    <h2>Haftung für Links</h2>
+    <p>Mein Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft; rechtswidrige Inhalte waren zu diesem Zeitpunkt nicht erkennbar.</p>
+    <p>Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Sobald mir Rechtsverletzungen bekannt werden, entferne ich derartige Links umgehend.</p>
+
+    <h2>Urheberrecht</h2>
+    <p>Die von mir erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p>
+    <p>Soweit Inhalte auf dieser Seite nicht von mir erstellt wurden, werden die Urheberrechte Dritter beachtet und als solche gekennzeichnet. Solltest du trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, freue ich mich über einen Hinweis. Sobald mir Rechtsverletzungen bekannt werden, entferne ich derartige Inhalte umgehend.</p>
+
+    <h2>Werbung per E-Mail</h2>
+    <p>Der Nutzung der im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit widersprochen. Ich behalte mir ausdrücklich rechtliche Schritte im Fall unverlangt zugesandter Werbung, etwa durch Spam-Mails, vor.</p>
+
+    <p class="legal-note">Informationen zum Umgang mit personenbezogenen Daten findest du in der <a href={`${base}datenschutz/`}>Datenschutzerklärung</a>.</p>
+  </article>
+</Page>

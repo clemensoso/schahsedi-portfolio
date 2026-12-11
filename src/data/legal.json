@@ -1,0 +1,17 @@
+{
+  "name": "Clemens Schah Sedi",
+  "business": "Studio Schah Sedi",
+  "street": "Ernst-Thälmann-Straße 12",
+  "city": "18195 Tessin",
+  "country": "Deutschland",
+  "email": "mail@schahsedi.com",
+  "vatId": "",
+  "hoster": {
+    "name": "GitHub, Inc.",
+    "address": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA",
+    "privacy": "https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement",
+    "note": "GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO)."
+  },
+  "authority": "Der Landesbeauftragte für Datenschutz und Informationsfreiheit Mecklenburg-Vorpommern, Werderstraße 74a, 19055 Schwerin",
+  "updated": "Dezember 2026"
+}
