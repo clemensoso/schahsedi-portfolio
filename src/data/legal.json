@@ -4,8 +4,7 @@
   "street": "Ernst-Thälmann-Straße 12",
   "city": "18195 Tessin",
   "country": "Deutschland",
-  "email": "mail@schahsedi.com",
-  "vatId": "",
+  "email": "mail[at]schahsedi.com",
   "hoster": {
     "name": "GitHub, Inc.",
     "address": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA",
