@@ -29,6 +29,7 @@ content:
               - { name: pos, label: Bildausschnitt (optional), description: "Horizontal und vertikal in Prozent, z. B. 50% 35%", type: string }
       - name: work
         label: Ausgewählte Arbeiten
+        description: Welche Projekte im Karussell laufen, steht beim jeweiligen Projekt („Auf der Startseite zeigen“ und „Reihenfolge“).
         type: file
         path: src/data/work.json
         format: json
@@ -36,16 +37,6 @@ content:
           - { name: title, label: Überschrift, type: string, required: true }
           - { name: moreText, label: Text unter dem Karussell, type: string }
           - { name: moreButton, label: Button, type: string, required: true }
-          - name: slides
-            label: Projekte im Karussell
-            description: Das Karussell startet auf dem zweiten Eintrag.
-            type: object
-            list: { min: 2, collapsible: { collapsed: true, summary: "{title}" } }
-            fields:
-              - { name: title, label: Titel, type: string, required: true }
-              - { name: image, label: "Bild Desktop (16:9)", description: "2000 x 1125 px. Unten links liegt der Titel, dort nichts Wichtiges platzieren.", type: image, required: true }
-              - { name: imageMobile, label: "Bild Handy (4:5, optional)", description: "1200 x 1500 px. Ohne Bild wird das Desktop-Bild beschnitten.", type: image }
-              - { name: pos, label: Bildausschnitt (optional), description: "Horizontal und vertikal in Prozent, z. B. 50% 55%", type: string }
       - name: process
         label: Prozess
         type: file
@@ -145,3 +136,121 @@ content:
       - { name: copyright, label: Name im Copyright, type: string, required: true }
       - { name: imprintLabel, label: Link Impressum, type: string, required: true }
       - { name: privacyLabel, label: Link Datenschutz, type: string, required: true }
+
+  - name: projekte
+    label: Projekte
+    description: Eine Datei pro Projekt. Der Dateiname ist die Adresse (/projekte/dateiname/). Projekte mit Inhaltsblöcken bekommen eine eigene Seite, die übrigen erscheinen nur als Kachel.
+    type: collection
+    path: src/data/projects
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, year, featured, order]
+      sort: [order, title]
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: draft, label: Entwurf (nirgends sichtbar), type: boolean, default: false }
+      - { name: featured, label: Auf der Startseite zeigen (Karussell), type: boolean, default: false }
+      - { name: order, label: Reihenfolge, description: "Kleinere Zahl steht weiter vorne, im Karussell und in der Übersicht.", type: number }
+      - { name: categories, label: Bereiche, description: "Zum Beispiel Branding, Packaging, Editorial. Daraus entstehen die Filter in der Übersicht.", type: string, list: true }
+      - { name: year, label: Jahr, type: string }
+      - { name: client, label: Kunde, type: string }
+      - { name: services, label: Leistungen, type: string }
+      - { name: intro, label: Einleitung, type: text }
+      - { name: cover, label: Titelbild, description: "Querformat, mindestens 2000 px breit. Wird auch als Kachel und im Karussell genutzt.", type: image, required: true }
+      - { name: coverMobile, label: Titelbild Handy (optional), description: "Hochformat 4:5, ab 1200 x 1500 px.", type: image }
+      - { name: coverPos, label: Bildausschnitt (optional), description: "Horizontal und vertikal in Prozent, z. B. 50% 35%", type: string }
+      - name: coverAt
+        label: Titelbild auf der Projektseite
+        type: select
+        options: { values: [ { value: top, label: Oben (Standard) }, { value: end, label: Am Ende }, { value: none, label: Nicht zeigen } ] }
+      - name: coverAnimation
+        label: Animation statt Titelbild (optional)
+        type: select
+        options: { values: [ { value: emmy-schriftzug, label: Emmy-Schriftzug } ] }
+      - name: blocks
+        label: Inhaltsblöcke der Projektseite
+        description: "Text, Bild oder eingebettete Seite (z. B. ein Buch aus dem Buchmacher). Felder, die zur Art nicht passen, leer lassen."
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{type}: {title}{heading}{alt}" } }
+        fields:
+          - name: type
+            label: Art
+            type: select
+            required: true
+            options: { values: [ { value: text, label: Text }, { value: image, label: Bild }, { value: embed, label: Eingebettete Seite } ] }
+          - { name: title, label: Überschrift (Text) oder Titel (eingebettete Seite), type: string }
+          - { name: text, label: Text, description: "Leerzeile = neuer Absatz.", type: text }
+          - { name: image, label: Bild, type: image }
+          - { name: alt, label: Bildbeschreibung, type: string }
+          - name: size
+            label: Bildbreite
+            type: select
+            options: { values: [ { value: full, label: Ganze Breite }, { value: half, label: Halbe Breite } ] }
+          - { name: pos, label: Bildausschnitt (optional), description: "z. B. 70% 50%", type: string }
+          - { name: src, label: Adresse der eingebetteten Seite, description: "Datei aus public/, z. B. /buecher/buch-123.html", type: string }
+          - name: side
+            label: Spalte neben der eingebetteten Seite
+            description: Texte und Bilder im Wechsel, nur bei eingebetteten Seiten.
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{type}: {heading}{alt}" } }
+            fields:
+              - name: type
+                label: Art
+                type: select
+                required: true
+                options: { values: [ { value: text, label: Text }, { value: image, label: Bild } ] }
+              - { name: heading, label: Überschrift, type: string }
+              - { name: text, label: Text, description: "Leerzeile = neuer Absatz.", type: text }
+              - { name: image, label: Bild, type: image }
+              - { name: alt, label: Bildbeschreibung, type: string }
+              - { name: placeholder, label: Platzhalterbild (wird markiert), type: boolean, default: false }
+
+  - name: playground
+    label: Playground
+    description: Eine Datei pro Werkzeug oder Experiment, erscheint in der Übersicht unter /playground/.
+    type: collection
+    path: src/data/playground
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, type, order]
+      sort: [order, title]
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: type, label: Art, description: "Zum Beispiel Werkzeug oder Experiment. Daraus entstehen die Filter.", type: string }
+      - { name: year, label: Jahr, type: string }
+      - { name: text, label: Kurzbeschreibung, type: text }
+      - { name: image, label: Hauptbild, description: "Quadratisch ab 1200 x 1200 px.", type: image, required: true }
+      - { name: images, label: Weitere Bilder (Stapel in der Kachel), type: image, list: { max: 2 } }
+      - { name: imagePos, label: Bildausschnitt (optional), type: string }
+      - { name: href, label: Link, description: "Eigene Seite, z. B. playground/buchmacher/, oder eine volle Adresse mit https://", type: string }
+      - { name: tags, label: Stichworte, type: string, list: true }
+      - { name: order, label: Reihenfolge, type: number }
+
+  - name: legal
+    label: Impressum und Datenschutz
+    description: Angaben für Impressum und Datenschutzerklärung. Die Texte selbst stehen in src/pages/impressum.astro und datenschutz.astro.
+    type: file
+    path: src/data/legal.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: business, label: Studio, type: string }
+      - { name: street, label: Straße und Hausnummer, type: string, required: true }
+      - { name: city, label: PLZ und Ort, type: string, required: true }
+      - { name: country, label: Land, type: string }
+      - { name: email, label: E-Mail, type: string, required: true }
+      - { name: vatId, label: Umsatzsteuer-ID (leer lassen, wenn keine), type: string }
+      - name: hoster
+        label: Hoster
+        type: object
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: address, label: Anschrift, type: string, required: true }
+          - { name: privacy, label: Link zur Datenschutzerklärung des Hosters, type: string }
+          - { name: note, label: Hinweis (z. B. Datenübermittlung in Drittländer), type: text }
+      - { name: authority, label: Zuständige Datenschutz-Aufsichtsbehörde, type: text, required: true }
+      - { name: updated, label: Stand (z. B. Dezember 2026), type: string, required: true }
